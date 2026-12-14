@@ -1,0 +1,28 @@
+[server]
+address = "127.0.0.1:8080"
+
+[proxy]
+request_timeout_ms = 10000
+max_request_body_bytes = 1048576
+max_attempts = 3
+retry_backoff_ms = 100
+
+[health]
+check_interval_secs = 5
+check_timeout_ms = 2000
+
+[[backends]]
+name = "backend-a"
+address = "http://127.0.0.1:9001"
+
+[[backends]]
+name = "backend-b"
+address = "http://127.0.0.1:9002"
+
+[[backends]]
+name = "backend-c"
+address = "http://127.0.0.1:9003"
+
+[[backends]]
+name = "backend-d"
+address = "http://127.0.0.1:9004"
