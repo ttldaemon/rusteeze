@@ -48,6 +48,7 @@ impl LoadBalancer {
         None
     }
 
+    // marks any idx backend healthy
     pub fn mark_healthy(&self, idx: usize) {
         self.backends[idx].set_health(true);
     }
