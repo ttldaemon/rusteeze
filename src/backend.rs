@@ -1,7 +1,5 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 
-
-
 pub struct Backend {
     pub name: String,
     pub address: String,
@@ -10,7 +8,11 @@ pub struct Backend {
 
 impl Backend {
     pub fn new(name: String, address: String) -> Self {
-        Self { name, address, healthy: AtomicBool::new(false) }
+        Self {
+            name,
+            address,
+            healthy: AtomicBool::new(false),
+        }
     }
 
     pub fn is_healthy(&self) -> bool {
@@ -21,4 +23,3 @@ impl Backend {
         self.healthy.swap(healthy, Ordering::Relaxed)
     }
 }
-

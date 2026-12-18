@@ -1,5 +1,5 @@
 [package]
-name = "rustgate"
+name = "rusteeze"
 version = "0.1.0"
 edition = "2024"
 
@@ -11,4 +11,10 @@ hyper-util = { version = "0.1.21", features = ["full"] }
 tokio = { version = "1.54.1", features = ["full"] }
 serde = { version = "1", features = ["derive"] }
 toml = "0.9"
-colored-print = "1.0.2"
+thiserror = "2.0.21"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[dev-dependencies]
+reqwest = { version = "0.12", features = ["rustls-tls"] }
+tempfile = "3"
